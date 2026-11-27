@@ -55,6 +55,14 @@ export const enPack: TranslationPack = {
         'testline chrome extension, speed test chrome extension, manifest v3 speed test, download upload speed extension, pdf speed report extension',
       breadcrumbLabel: 'Chrome Extension',
     },
+    api: {
+      title: 'TestLine Site Data API & Claude Integration Docs | TestLine',
+      description:
+        'Developer documentation for the TestLine Site Data API (/api/v1): scoped READ and WRITE API keys, Claude connection instructions, and cURL, JavaScript, and Python snippets.',
+      keywords:
+        'testline api, site data api, claude api integration, openapi blog api, read write api keys, testline developer docs',
+      breadcrumbLabel: 'API',
+    },
     about: {
       title: 'About TestLine — Speed Test & IP Diagnostics Tool',
       description:

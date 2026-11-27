@@ -23,6 +23,7 @@ export const Footer = memo(function Footer({ activePage, onNavigate }: FooterPro
 
   const appLinks: Array<{ id: KnownAppPage; label: string }> = [
     { id: 'chrome-extension', label: 'Extension' },
+    { id: 'api', label: 'API' },
   ];
 
   const companyLinks: Array<{ id: KnownAppPage; label: string }> = [

@@ -26,7 +26,7 @@ export interface TranslationPack {
     nativeName: string;
   };
   seo: Record<
-    Exclude<KnownAppPage, 'chrome-extension'>,
+    Exclude<KnownAppPage, 'chrome-extension' | 'api'>,
     {
       title: string;
       description: string;
@@ -36,7 +36,7 @@ export interface TranslationPack {
   > &
     Partial<
       Record<
-        'chrome-extension',
+        'chrome-extension' | 'api',
         {
           title: string;
           description: string;

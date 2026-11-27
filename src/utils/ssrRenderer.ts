@@ -37,6 +37,7 @@ function buildSsrShell(mainMarkup: string): string {
       <a href="/">TestLine</a>
       <a href="/news">News</a>
       <a href="/blog">Blog</a>
+      <a href="/api">API</a>
       <a href="/chrome-extension">Chrome Extension</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
@@ -257,6 +258,23 @@ export function buildSsrRootMarkup(
             <li>Open chrome://extensions/ in Google Chrome and enable Developer mode.</li>
             <li>Click Load unpacked and select the extracted folder containing manifest.json.</li>
           </ol>
+        </section>
+      </article>
+    `);
+  }
+
+  if (page === 'api') {
+    return buildSsrShell(`
+      <article>
+        <h1>TestLine Site Data API</h1>
+        <p>Authenticated REST API (/api/v1) for external clients like Claude to read TestLine site data, publish custom blog articles, and update site settings using scoped READ and WRITE API keys.</p>
+        <section>
+          <h2>Scoped API Keys</h2>
+          <ul>
+            <li><strong>TESTLINE_API_READ_KEY (tl_read_...):</strong> Read-only GET access to /api/v1/openapi.json, /api/v1/site, /api/v1/blogs, /api/v1/site-settings, and /api/v1/news.</li>
+            <li><strong>TESTLINE_API_WRITE_KEY (tl_write_...):</strong> Full read and write access including POST, PUT, DELETE on custom blog articles and PATCH on editable site settings.</li>
+          </ul>
+          <p>Live API key secrets are stored strictly in server-side environment variables and are masked on public pages. Generate fresh keys via <code>npm run generate-api-keys</code>.</p>
         </section>
       </article>
     `);

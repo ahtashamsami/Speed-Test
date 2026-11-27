@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import crypto from 'node:crypto';
 import dns from 'node:dns/promises';
 import fs from 'node:fs/promises';
@@ -14,6 +15,10 @@ import {
   resolveLangFromGeo,
 } from './src/i18n/localeDetection';
 import { enPack } from './src/i18n/packs/en';
+import {
+  createSiteDataApiRouter,
+  loadCustomBlogsFromDisk,
+} from './src/server/siteDataApi';
 import { getUtcDateKey, pickAndMergeDailyBlogs } from './src/utils/dailyBlogGenerator';
 import { renderRouteHtmlSnapshot } from './src/utils/ssrRenderer';
 
@@ -91,8 +96,11 @@ async function renderSsrResponse(
   origin: string,
   reqPath: string
 ): Promise<{ html: string; statusCode: number; robotsHeader: string }> {
-  const dailyBlogs = await loadDailyBlogsFromDisk();
-  const allPosts: BlogPost[] = [...dailyBlogs, ...BLOG_POSTS];
+  const [customBlogs, dailyBlogs] = await Promise.all([
+    loadCustomBlogsFromDisk(),
+    loadDailyBlogsFromDisk(),
+  ]);
+  const allPosts: BlogPost[] = [...customBlogs, ...dailyBlogs, ...BLOG_POSTS];
 
   let latestNewsItems: ParsedNewsItem[] = [];
   if (reqPath.toLowerCase().replace(/\/+$/, '') === '/news') {
@@ -142,12 +150,22 @@ function buildAdsTxtContent(): string {
 
 async function buildSitemapXml(origin: string): Promise<string> {
   const today = new Date().toISOString().slice(0, 10);
-  const dailyBlogs = await loadDailyBlogsFromDisk();
+  const [customBlogs, dailyBlogs] = await Promise.all([
+    loadCustomBlogsFromDisk(),
+    loadDailyBlogsFromDisk(),
+  ]);
   const routes: Array<{ path: string; lastmod: string; changefreq: string; priority: string }> = [
     { path: '/', lastmod: today, changefreq: 'daily', priority: '1.0' },
     { path: '/blog', lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { path: '/news', lastmod: today, changefreq: 'hourly', priority: '0.8' },
+    { path: '/api', lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { path: '/chrome-extension', lastmod: today, changefreq: 'monthly', priority: '0.8' },
+    ...customBlogs.map((post) => ({
+      path: `/blog/${encodeURIComponent(post.slug)}`,
+      lastmod: post.publishedDateIso || today,
+      changefreq: 'weekly',
+      priority: '0.8',
+    })),
     ...BLOG_POSTS.map((post) => ({
       path: `/blog/${encodeURIComponent(post.slug)}`,
       lastmod: post.publishedDateIso || '2026-11-15',
@@ -999,7 +1017,7 @@ async function startServer() {
       (req.method === 'GET' || req.method === 'HEAD') &&
       req.path.length > 1 &&
       req.path.endsWith('/') &&
-      !req.path.startsWith('/api/')
+      (!req.path.startsWith('/api/') || req.path === '/api/')
     ) {
       const cleanPath = req.path.replace(/\/+$/, '') || '/';
       const queryIdx = req.originalUrl.indexOf('?');
@@ -1013,30 +1031,45 @@ async function startServer() {
   // Technical SEO, Agentic Discovery & Security baseline headers
   app.use((req: Request, res: Response, next) => {
     const origin = resolveBaseOrigin(req);
+    const reqHost = (req.headers['x-forwarded-host'] || req.headers.host || '')
+      .toString()
+      .split(',')[0]
+      .trim()
+      .toLowerCase()
+      .replace(/:\d+$/, '');
+    const isProductionDomain =
+      process.env.NODE_ENV === 'production' &&
+      (reqHost === 'testline.net' || reqHost === 'www.testline.net');
     const forwardedProto = (req.headers['x-forwarded-proto'] || req.protocol || 'http')
       .toString()
       .split(',')[0]
       .trim()
       .toLowerCase();
-    const cspDirectives = [
-      "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.googleadservices.com https://*.doubleclick.net https://ep2.adtrafficquality.google",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: https:",
-      "connect-src 'self' https://speed.cloudflare.com https://cloudflare-dns.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://ipwho.is https://get.geojs.io https://api.ipify.org https://api6.ipify.org https://api64.ipify.org https://api.rss2json.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.doubleclick.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://ep1.adtrafficquality.google",
-      "frame-src 'self' https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://*.google.com https://ep2.adtrafficquality.google",
-      "frame-ancestors 'self' https://aistudio.google.com https://*.google.com",
-      "base-uri 'self'",
-      "form-action 'self'",
-      ...(forwardedProto === 'https' ? ['upgrade-insecure-requests'] : []),
-    ];
 
-    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-    res.setHeader('Content-Security-Policy', cspDirectives.join('; '));
+
+    if (isProductionDomain) {
+      const cspDirectives = [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.googleadservices.com https://*.doubleclick.net https://ep2.adtrafficquality.google",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com data:",
+        "img-src 'self' data: blob: https:",
+        "worker-src 'self' blob:",
+        "connect-src 'self' blob: data: https://speed.cloudflare.com https://cloudflare-dns.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://ipwho.is https://get.geojs.io https://api.ipify.org https://api6.ipify.org https://api64.ipify.org https://api.rss2json.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.doubleclick.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://ep1.adtrafficquality.google",
+        "frame-src 'self' https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://*.google.com https://ep2.adtrafficquality.google",
+        "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.usercontent.goog https://*.googleusercontent.com",
+        "base-uri 'self'",
+        "form-action 'self'",
+        ...(forwardedProto === 'https' ? ['upgrade-insecure-requests'] : []),
+      ];
+
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+      res.setHeader('Content-Security-Policy', cspDirectives.join('; '));
+    }
+
     res.setHeader(
       'Link',
       `<${origin}/.well-known/ard.json>; rel="ard"; type="application/json", <${origin}/llms.txt>; rel="alternate"; type="text/plain"`
@@ -1078,6 +1111,36 @@ async function startServer() {
       }
     }
     res.status(404).json({ error: 'Chrome extension ZIP archive not found' });
+  });
+
+  // Verified binary download endpoint for the TestLine Site Data API Guide PDF (for Claude)
+  app.get('/downloads/testline-api-guide-for-claude.pdf', async (_req: Request, res: Response) => {
+    const candidates = [
+      path.join(__dirname, 'public', 'downloads', 'testline-api-guide-for-claude.pdf'),
+      path.join(__dirname, 'dist', 'downloads', 'testline-api-guide-for-claude.pdf'),
+    ];
+    for (const candidate of candidates) {
+      try {
+        const pdfBuffer = await fs.readFile(candidate);
+        if (
+          pdfBuffer.length > 500 &&
+          pdfBuffer.subarray(0, 4).toString('ascii') === '%PDF'
+        ) {
+          res.set({
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': 'attachment; filename="testline-api-guide-for-claude.pdf"',
+            'Content-Length': String(pdfBuffer.length),
+            'Cache-Control': 'public, max-age=300',
+            'X-Content-Type-Options': 'nosniff',
+          });
+          res.status(200).send(pdfBuffer);
+          return;
+        }
+      } catch {
+        // Try next path
+      }
+    }
+    res.status(404).json({ error: 'API guide PDF not found' });
   });
 
   // Dynamic SEO & GEO/LLM crawler files (supports ?download=1 for direct browser download)
@@ -1314,15 +1377,31 @@ async function startServer() {
   app.get('/api/daily-blogs', async (req: Request, res: Response) => {
     const forceRefresh = req.query.refresh === '1';
     try {
-      const result = await ensureDailyHotNewsBlogs(forceRefresh);
+      const [result, customBlogs] = await Promise.all([
+        ensureDailyHotNewsBlogs(forceRefresh),
+        loadCustomBlogsFromDisk(),
+      ]);
       res.set({
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': 'public, max-age=60',
       });
-      res.status(200).json(result);
+      res.status(200).json({
+        ...result,
+        blogs: [...customBlogs, ...result.blogs],
+      });
     } catch {
       res.status(502).json({ error: 'Failed to generate daily hot-news blogs' });
     }
   });
+
+  // Authenticated Read/Write Site Data API (/api/v1/*) for external clients such as Claude
+  app.use(
+    '/api/v1',
+    createSiteDataApiRouter({
+      resolveOrigin: resolveBaseOrigin,
+      loadDailyBlogs: loadDailyBlogsFromDisk,
+      fetchNews: fetchAggregatedNews,
+    })
+  );
 
   app.get('/api/speed/ping', (_req: Request, res: Response) => {
     res.set({
@@ -1559,6 +1638,7 @@ async function startServer() {
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
+        allowedHosts: true,
         ws: hmrDisabled ? false : { server: httpServer },
         hmr: hmrDisabled ? false : { server: httpServer },
       },
