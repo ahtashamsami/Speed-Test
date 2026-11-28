@@ -1,40 +1,42 @@
-# TestLine by ECORZO LLC
+# TestLine
 
-> Free real-time internet speed test (download speed, upload speed, ping, jitter, latency) and public IPv4/IPv6 lookup ("what is my IP", IP geolocation, ISP, ASN, reverse DNS PTR, DoH latency, and VPN/proxy detection) operated by ECORZO LLC at https://testline.net.
+> TestLine (testline.net) is a free browser-based internet speed test and "what is my IP" tool operated by ECORZO LLC. It measures download speed, upload speed, ping, jitter and DNS latency against Cloudflare's edge network, and shows the visitor's public IPv4/IPv6 address, ISP, ASN, approximate location, reverse DNS (PTR) and VPN/proxy signals. No sign-up, no cost, and results are not stored on a server.
 
-## Canonical Facts & Authority
-- Product Name: TestLine
-- Canonical Domain: https://testline.net
-- Operator: ECORZO LLC
-- Office Address: 224 W 35th St STE 500, New York, NY 10001, USA
-- Telephone: +1 646 427 6802
-- Pricing: Free ($0 USD, no sign-up required)
+## Quick facts
+- Name: TestLine (brand of ECORZO LLC, 224 W 35th St STE 500, New York, NY 10001, USA, +1 646 427 6802)
+- URL: https://testline.net/
+- Price: free, no account required
+- Speed method: 3 parallel 25 MB download streams (10 s window) and 2 parallel 10 MB upload streams to speed.cloudflare.com; 5 latency probes for ping and jitter
+- IP checks: public IPv4 and IPv6 side by side, ISP, ASN, city/region/country, reverse DNS, DNS-over-HTTPS (1.1.1.1) latency, VPN/proxy/datacenter detection
+- Privacy: tests run only after the user clicks Start; history stays in the browser; PDF reports are generated on the device
+- Extras: installable PWA, offline mini game, Chrome extension, downloadable PDF report
 
-## Core Capabilities (Speed Test + What Is My IP)
-- User-Initiated Start: Clicking Start Speed Test initiates live throughput measurements alongside dual-stack IP and proxy diagnostics; no bandwidth or IP probes run before user action.
-- Download & Upload Speed Test: 3 parallel 25 MB download streams (10s window) and 2 parallel 10 MB cryptographically random upload streams to Cloudflare speed endpoints (`speed.cloudflare.com`), measuring real ISP bandwidth in Auto, Mbps, and MB/s.
-- Ping, Jitter & Latency Health: 5 sequential 0-byte RTT probes timed via `performance.now()` measuring average ping, minimum ping, and consecutive packet jitter variance (bufferbloat indicator).
-- Dual-Stack Public IP Lookup: Probes public IPv4 and IPv6 addresses side by side with one-click copy buttons.
-- IP Geolocation, ISP & ASN Lookup: Resolves city, region, country, timezone, Internet Service Provider (ISP), and Autonomous System Number (ASN) via `ipwho.is`, `ip-api`, and `geojs` fallbacks.
-- DNS & Reverse DNS Diagnostics: Reverse DNS (PTR) hostname resolution and encrypted Cloudflare DNS-over-HTTPS (`1.1.1.1`) query latency probe.
-- VPN, Proxy & Datacenter Detection: Inspects forwarding headers (`Via`, `Forwarded`, `X-Forwarded-For`), ASN hosting/proxy flags, relay PTR hostnames, and browser-vs-IP timezone mismatches.
-- Offline PWA Mode: Installable Progressive Web App featuring the Signal Runner jump-and-run game when internet connectivity drops.
-- PDF Diagnostic Reports: Client-side A4 PDF export featuring the TestLine logo watermark; duplicate downloads during a run are marked `Second Copy`.
+## Reference thresholds
+- Download: 25+ Mbps per 4K stream; 100+ Mbps for multi-user homes
+- Upload: 10+ Mbps for HD video calls; 25+ Mbps for creators
+- Ping: under 30 ms excellent, 30–60 ms normal, over 100 ms noticeable lag
+- Jitter: under 10 ms stable, over 25 ms causes choppy calls and games
+- Conversion: Mbps ÷ 8 = MB/s (e.g. 500 Mbps ≈ 62.5 MB/s)
 
-## Key Routes & Agentic Endpoints
-- [Internet Speed Test & Public IP Lookup](https://testline.net/): On-demand speed test, Auto/Mbps/MB/s readout, IPv4/IPv6, DNS latency, VPN check, and PDF export.
-- [Live Cybersecurity & Network News](https://testline.net/news): Aggregated RSS feed from Bleeping Computer, The Hacker News, Cloudflare Blog, TechCrunch, Krebs on Security, and Ars Technica.
-- [Speed, IP, Scam & VPN Blog (10 Guides)](https://testline.net/blog): In-depth guides on download speed, ping/jitter, IPv4/IPv6, CGNAT, IP scams, geolocation accuracy, and VPN detection.
-- [About TestLine](https://testline.net/about): Measurement methodology and ECORZO LLC operator details.
-- [Contact ECORZO LLC](https://testline.net/contact): Support phone (+1 646 427 6802) and New York office address.
-- [Privacy Policy](https://testline.net/privacy-policy) & [GDPR Policy](https://testline.net/gdpr): Ephemeral IP processing, zero permanent IP logging, and user rights.
-- [Terms](https://testline.net/terms), [Disclaimer](https://testline.net/disclaimer), [Cookies Policy](https://testline.net/cookies-policy), & [Cookies Notice](https://testline.net/cookies-notice).
+## Main pages
+- [Internet speed test and IP lookup](https://testline.net/): run the test, see IPv4/IPv6, ISP, location and VPN status
+- [Guides](https://testline.net/blog): practical articles on speed, IP addresses, scams, geolocation and VPNs
+- [Security and network news](https://testline.net/news): headlines from Bleeping Computer, The Hacker News, Cloudflare Blog, TechCrunch, Krebs on Security and Ars Technica
+- [Chrome extension](https://testline.net/chrome-extension): speed test from the browser toolbar
+- [About](https://testline.net/about) · [Contact](https://testline.net/contact) · [Privacy policy](https://testline.net/privacy-policy)
 
-## Machine-Readable & Agentic Discovery
-- [Agentic Resource Discovery (ARD)](https://testline.net/.well-known/ard.json)
-- [Capabilities JSON](https://testline.net/api/capabilities)
-- [Ephemeral IP Lookup API](https://testline.net/api/network-info)
-- [Live Security & Tech News RSS API](https://testline.net/api/news)
-- [Full Specification (GEO)](https://testline.net/llms-full.txt)
-- [XML Sitemap](https://testline.net/sitemap.xml)
-- [Robots Policy](https://testline.net/robots.txt)
+## Guides
+- [Why Your Real-World Download Speed Differs From Your ISP Plan](https://testline.net/blog/why-real-world-download-speed-differs-from-advertised-plan): Mbps vs MB/s, expected speed vs plan, Wi-Fi vs Ethernet, fair testing steps.
+- [Ping vs. Jitter Explained](https://testline.net/blog/ping-vs-jitter-what-ruins-video-calls-and-gaming): Good ping/jitter values, bufferbloat, SQM/QoS fixes for calls and gaming.
+- [IPv4 vs. IPv6 and Dual-Stack Networks](https://testline.net/blog/ipv4-vs-ipv6-why-dual-stack-networks-matter): Dual-stack explained, CGNAT, how to check if you have IPv6.
+- [Public IP vs. Private IP and Reverse DNS (PTR)](https://testline.net/blog/public-ip-vs-private-ip-and-reverse-dns-ptr): Finding public and private IPs, dynamic vs static IPs, PTR records.
+- [Spotting Fake "Your IP Has Been Hacked" Scams](https://testline.net/blog/spot-fake-your-ip-has-been-compromised-scams): Scareware red flags and what to do after clicking.
+- [IP Spoofing, Header Forgery and Residential Proxy Scams](https://testline.net/blog/ip-spoofing-header-fraud-and-residential-proxy-scams): How proxy apps hijack home connections, X-Forwarded-For trust.
+- [How IP Geolocation Works and Why the City Is Wrong](https://testline.net/blog/how-ip-geolocation-works-and-why-city-is-wrong): Accuracy by level, causes of wrong city, how to request corrections.
+- [Timezone Mismatch and ISP Routing](https://testline.net/blog/timezone-mismatch-and-isp-routing-explained): Why device vs IP timezone triggers VPN flags and how to avoid it.
+- [How Websites Detect VPN, Proxy and Datacenter IPs](https://testline.net/blog/how-websites-detect-vpn-proxy-and-datacenter-ips): ASN classification, blocklists, datacenter vs residential IPs.
+- [DNS Leaks, IPv6 Leaks and Split Tunneling](https://testline.net/blog/vpn-dns-leaks-ipv6-leaks-and-split-tunneling-check): How to test and fix VPN leaks, kill switch, split tunneling pitfalls.
+
+## Optional
+- [Full specification](https://testline.net/llms-full.txt)
+- [Sitemap](https://testline.net/sitemap.xml)

@@ -382,6 +382,27 @@ export const BlogPage = memo(function BlogPage({
             ))}
           </div>
 
+          {lang === 'en' && activePost.faqs && activePost.faqs.length > 0 ? (
+            <section className="space-y-4 max-w-3xl" aria-labelledby="blog-faq-heading">
+              <h2
+                id="blog-faq-heading"
+                className="font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100"
+              >
+                Frequently Asked Questions
+              </h2>
+              {activePost.faqs.map((faq) => (
+                <div key={faq.question} className="space-y-1.5">
+                  <h3 className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100">
+                    {faq.question}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </section>
+          ) : null}
+
           <footer className="pt-6 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {prevPost ? (
               <a

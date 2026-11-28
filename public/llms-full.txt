@@ -21,14 +21,19 @@
 | IP Location, ISP & ASN | Registry & multi-provider IP lookup | City, Region, Country, ISP, ASN | Network troubleshooting & routing |
 | VPN, Proxy & Relay Check | Header, ASN hosting & timezone audit | Direct ISP vs. VPN / Proxy / Datacenter | Privacy verification & fraud defense |
 
-## 3. Content Hubs: News & 10 Diagnostic Guides
-- Live News Hub (`https://testline.net/news`, API `https://testline.net/api/news`): Aggregates live RSS/Atom feeds from Bleeping Computer, The Hacker News, Cloudflare Blog, TechCrunch, Krebs on Security, and Ars Technica.
-- Knowledge Base Blog (`https://testline.net/blog`): Contains 10 structured articles across 5 categories:
-  1. Internet Speed: Real-World Download Speed (Mbps vs MB/s); Ping vs. Jitter & Bufferbloat.
-  2. IP Addresses: IPv4 vs. IPv6 & CGNAT; Dynamic vs. Static & Public vs. Private IPs.
-  3. IP Scams: IP Address Scams & Spoofing Myths; DDoS & IP-Based Phishing Protection.
-  4. IP Location: IP Geolocation Accuracy Limits; How ISPs, CDNs & Registries Route IP Location.
-  5. VPN IP Status: How Websites Detect VPN & Datacenter IPs; Residential vs. Datacenter VPN IPs & Leaks.
+## 3. Content Hubs: News & 10 Guides
+- Live News Hub (`https://testline.net/news`): Aggregates live RSS/Atom feeds from Bleeping Computer, The Hacker News, Cloudflare Blog, TechCrunch, Krebs on Security, and Ars Technica.
+- Knowledge Base Blog (`https://testline.net/blog`): 10 long-form guides, each with a quick answer and FAQ:
+  - [Why Your Real-World Download Speed Differs From Your ISP Plan](https://testline.net/blog/why-real-world-download-speed-differs-from-advertised-plan): Mbps vs MB/s, expected speed vs plan, Wi-Fi vs Ethernet, fair testing steps.
+  - [Ping vs. Jitter Explained](https://testline.net/blog/ping-vs-jitter-what-ruins-video-calls-and-gaming): Good ping/jitter values, bufferbloat, SQM/QoS fixes for calls and gaming.
+  - [IPv4 vs. IPv6 and Dual-Stack Networks](https://testline.net/blog/ipv4-vs-ipv6-why-dual-stack-networks-matter): Dual-stack explained, CGNAT, how to check if you have IPv6.
+  - [Public IP vs. Private IP and Reverse DNS (PTR)](https://testline.net/blog/public-ip-vs-private-ip-and-reverse-dns-ptr): Finding public and private IPs, dynamic vs static IPs, PTR records.
+  - [Spotting Fake "Your IP Has Been Hacked" Scams](https://testline.net/blog/spot-fake-your-ip-has-been-compromised-scams): Scareware red flags and what to do after clicking.
+  - [IP Spoofing, Header Forgery and Residential Proxy Scams](https://testline.net/blog/ip-spoofing-header-fraud-and-residential-proxy-scams): How proxy apps hijack home connections, X-Forwarded-For trust.
+  - [How IP Geolocation Works and Why the City Is Wrong](https://testline.net/blog/how-ip-geolocation-works-and-why-city-is-wrong): Accuracy by level, causes of wrong city, how to request corrections.
+  - [Timezone Mismatch and ISP Routing](https://testline.net/blog/timezone-mismatch-and-isp-routing-explained): Why device vs IP timezone triggers VPN flags and how to avoid it.
+  - [How Websites Detect VPN, Proxy and Datacenter IPs](https://testline.net/blog/how-websites-detect-vpn-proxy-and-datacenter-ips): ASN classification, blocklists, datacenter vs residential IPs.
+  - [DNS Leaks, IPv6 Leaks and Split Tunneling](https://testline.net/blog/vpn-dns-leaks-ipv6-leaks-and-split-tunneling-check): How to test and fix VPN leaks, kill switch, split tunneling pitfalls.
 
 ## 4. Interactive Behavior, Offline PWA & Privacy
 - User-Triggered Probes: Neither bandwidth transfers nor public IP lookups run until the user clicks Start Speed Test.

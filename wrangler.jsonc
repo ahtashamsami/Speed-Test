@@ -1,0 +1,21 @@
+{
+  // Cloudflare Workers Builds deploys this site as a static-assets Worker.
+  // Committing this file replaces the auto-generated config, which served the
+  // homepage (HTTP 200) for every unknown URL ("single-page-application" mode).
+  // That created soft-404s in Google Search Console. Every real route is
+  // pre-rendered to its own .html file at build time, so unknown URLs can return
+  // the real 404 page instead.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "speed-test",
+  "compatibility_date": "2026-11-23",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  // Required by `wrangler preview`, which Workers Builds runs for pull-request branches.
+  "previews": {}
+}

@@ -32,10 +32,12 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const rawHost = url.hostname.toLowerCase();
 
-  if (rawHost === 'www.testline.net') {
+  // Canonical host + protocol: always https://testline.net (fixes http:// URLs showing up in Search Console)
+  if (rawHost === 'www.testline.net' || (rawHost === 'testline.net' && url.protocol === 'http:')) {
     const redirectUrl = new URL(context.request.url);
     redirectUrl.hostname = 'testline.net';
     redirectUrl.protocol = 'https:';
+    redirectUrl.port = '';
     return Response.redirect(redirectUrl.toString(), 301);
   }
 
@@ -73,7 +75,12 @@ export async function onRequest(context) {
     (/\.[a-z0-9]+$/i.test(normalizedPath) && !normalizedPath.endsWith('.html'));
 
   if (isAssetOrSystemPath) {
-    const response = await context.next();
+    let response = await context.next();
+    // Extension popup previews and downloads are not search landing pages: keep them out of the index
+    if (normalizedPath.startsWith('/chrome-extension/') || normalizedPath.startsWith('/downloads/')) {
+      response = new Response(response.body, response);
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    }
     // Guard against SPA fallback returning index.html for unknown static asset files
     if (
       /\.(?:json|webmanifest|xml|txt|zip|png|jpe?g|svg|webp|ico|js|css|woff2?)$/i.test(normalizedPath) &&

@@ -1,3 +1,5 @@
+import { BLOG_POST_EXTRAS } from './blogPostExtras';
+
 export type BlogCategory =
   | 'Hot News'
   | 'Internet Speed'
@@ -9,6 +11,11 @@ export type BlogCategory =
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
+}
+
+export interface BlogFaq {
+  question: string;
+  answer: string;
 }
 
 export interface BlogPost {
@@ -23,6 +30,8 @@ export interface BlogPost {
   summary: string;
   keyTakeaways: string[];
   sections: BlogSection[];
+  faqs?: BlogFaq[];
+  updatedDateIso?: string;
   isDailyHotNews?: boolean;
   dailyDateKey?: string;
   sourceName?: string;
@@ -39,7 +48,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   'VPN IP Status',
 ];
 
-export const BLOG_POSTS: BlogPost[] = [
+const BASE_BLOG_POSTS: BlogPost[] = [
   {
     id: 'real-world-download-speed-mbps-vs-mbs',
     slug: 'why-real-world-download-speed-differs-from-advertised-plan',
@@ -355,3 +364,15 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+
+export const BLOG_POSTS: BlogPost[] = BASE_BLOG_POSTS.map((post) => {
+  const extra = BLOG_POST_EXTRAS[post.slug];
+  if (!extra) return post;
+  return {
+    ...post,
+    readTime: extra.readTime,
+    updatedDateIso: extra.updatedDateIso,
+    sections: [...extra.sections.slice(0, 1), ...post.sections, ...extra.sections.slice(1)],
+    faqs: extra.faqs,
+  };
+});
