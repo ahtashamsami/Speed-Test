@@ -167,7 +167,7 @@ export function applyRouteSeo(
       description: articleSummary,
       image: [ogImageUrl],
       datePublished: publishedIso,
-      dateModified: publishedIso,
+      dateModified: activeBlogPost.updatedDateIso || publishedIso,
       inLanguage: t.meta.intlLocale,
       mainEntityOfPage: {
         '@type': 'WebPage',

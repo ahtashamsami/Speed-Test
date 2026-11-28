@@ -45,9 +45,6 @@ const LegalAndInfoPages = lazy(() =>
 const ChromeExtensionPage = lazy(() =>
   import('./components/ChromeExtensionPage').then((m) => ({ default: m.ChromeExtensionPage }))
 );
-const ApiDocsPage = lazy(() =>
-  import('./components/ApiDocsPage').then((m) => ({ default: m.ApiDocsPage }))
-);
 
 const HISTORY_STORAGE_KEY = 'testline_history_v1';
 const THEME_STORAGE_KEY = 'testline_theme';
@@ -664,10 +661,6 @@ export default function App() {
         ) : activePage === 'chrome-extension' ? (
           <Suspense fallback={<DeferredPanelSkeleton minHeightClass="min-h-[420px]" />}>
             <ChromeExtensionPage onBackHome={navigateHome} />
-          </Suspense>
-        ) : activePage === 'api' ? (
-          <Suspense fallback={<DeferredPanelSkeleton minHeightClass="min-h-[420px]" />}>
-            <ApiDocsPage onBackHome={navigateHome} />
           </Suspense>
         ) : (
           <Suspense fallback={<DeferredPanelSkeleton minHeightClass="min-h-[420px]" />}>

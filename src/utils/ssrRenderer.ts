@@ -37,7 +37,6 @@ function buildSsrShell(mainMarkup: string): string {
       <a href="/">TestLine</a>
       <a href="/news">News</a>
       <a href="/blog">Blog</a>
-      <a href="/api">API</a>
       <a href="/chrome-extension">Chrome Extension</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
@@ -213,15 +212,26 @@ export function buildSsrRootMarkup(
               .join('')}</section>`
         )
         .join('');
+      const faqHtml =
+        activeBlogPost.faqs && activeBlogPost.faqs.length > 0
+          ? `<section><h2>Frequently Asked Questions</h2>${activeBlogPost.faqs
+              .map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`)
+              .join('')}</section>`
+          : '';
+      const updatedLine = activeBlogPost.updatedDateIso
+        ? ` · Updated <time datetime="${escapeHtml(activeBlogPost.updatedDateIso)}">${escapeHtml(activeBlogPost.updatedDateIso)}</time>`
+        : '';
 
       return buildSsrShell(`
         <article>
           <p><a href="/blog">Back to All Articles</a> · ${escapeHtml(activeBlogPost.category)}</p>
           <h1>${escapeHtml(activeBlogPost.title)}</h1>
-          <p>${escapeHtml(activeBlogPost.author)} · ${escapeHtml(activeBlogPost.publishedDate)} · ${escapeHtml(activeBlogPost.readTime)}</p>
+          <p>${escapeHtml(activeBlogPost.author)} · ${escapeHtml(activeBlogPost.publishedDate)}${updatedLine} · ${escapeHtml(activeBlogPost.readTime)}</p>
           <p>${escapeHtml(activeBlogPost.summary)}</p>
           <section><h2>${escapeHtml(enPack.blog.keyTakeaways)}</h2><ul>${takeawaysHtml}</ul></section>
           ${sectionsHtml}
+          ${faqHtml}
+          <p><a href="/">Run a free TestLine speed test and IP check</a></p>
         </article>
       `);
     }
@@ -252,29 +262,12 @@ export function buildSsrRootMarkup(
         <p>Compact 500×170 horizontal 3D speed test popup built with plain HTML, CSS, and vanilla JavaScript under strict Manifest V3 Content Security Policy. Test live download and upload speed against Cloudflare Speed endpoints (with automatic offline fallback), switch Dark/Light themes with a 3D Sun/Moon toggle, and export a native PDF report without external CDN scripts.</p>
         <section>
           <h2>Download &amp; Load Unpacked in Chrome</h2>
-          <p><a href="/downloads/testline-speed-test-extension.zip">Download Testline Speed Test Chrome Extension (.zip)</a> · <a href="/chrome-extension/popup.html">Open Standalone 500×170 Popup Preview</a></p>
+          <p><a href="/downloads/testline-speed-test-extension.zip">Download Testline Speed Test Chrome Extension (.zip)</a> · <a href="/chrome-extension/popup.html" rel="nofollow">Open Standalone 500×170 Popup Preview</a></p>
           <ol>
             <li>Download and unzip testline-speed-test-extension.zip.</li>
             <li>Open chrome://extensions/ in Google Chrome and enable Developer mode.</li>
             <li>Click Load unpacked and select the extracted folder containing manifest.json.</li>
           </ol>
-        </section>
-      </article>
-    `);
-  }
-
-  if (page === 'api') {
-    return buildSsrShell(`
-      <article>
-        <h1>TestLine Site Data API</h1>
-        <p>Authenticated REST API (/api/v1) for external clients like Claude to read TestLine site data, publish custom blog articles, and update site settings using scoped READ and WRITE API keys.</p>
-        <section>
-          <h2>Scoped API Keys</h2>
-          <ul>
-            <li><strong>TESTLINE_API_READ_KEY (tl_read_...):</strong> Read-only GET access to /api/v1/openapi.json, /api/v1/site, /api/v1/blogs, /api/v1/site-settings, and /api/v1/news.</li>
-            <li><strong>TESTLINE_API_WRITE_KEY (tl_write_...):</strong> Full read and write access including POST, PUT, DELETE on custom blog articles and PATCH on editable site settings.</li>
-          </ul>
-          <p>Live API key secrets are stored strictly in server-side environment variables and are masked on public pages. Generate fresh keys via <code>npm run generate-api-keys</code>.</p>
         </section>
       </article>
     `);
@@ -534,7 +527,7 @@ export function renderRouteHtmlSnapshot(options: {
       description: activeBlogPost.summary,
       image: [ogImageUrl],
       datePublished: publishedIso,
-      dateModified: publishedIso,
+      dateModified: activeBlogPost.updatedDateIso || publishedIso,
       inLanguage: 'en-US',
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -555,6 +548,18 @@ export function renderRouteHtmlSnapshot(options: {
       },
     }).replace(/</g, '\\u003c');
     articleLdScript = `<script id="testline-article-ld" type="application/ld+json">${articleLd}</script>`;
+    if (activeBlogPost.faqs && activeBlogPost.faqs.length > 0) {
+      const faqLd = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: activeBlogPost.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }).replace(/</g, '\\u003c');
+      articleLdScript += `\n    <script id="testline-faq-ld" type="application/ld+json">${faqLd}</script>`;
+    }
   } else if (effectivePage !== 'not-found') {
     const seo = enPack.seo[effectivePage] ?? enPack.seo.home;
     title = seo.title;
@@ -589,7 +594,8 @@ export function renderRouteHtmlSnapshot(options: {
     .replace(/\s*<meta\s+name="google-adsense-account"[\s\S]*?>/gi, '')
     .replace(/\s*<script[^>]*id="testline-schema-ld"[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/\s*<script[^>]*id="testline-breadcrumb-ld"[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/\s*<script[^>]*id="testline-article-ld"[^>]*>[\s\S]*?<\/script>/gi, '');
+    .replace(/\s*<script[^>]*id="testline-article-ld"[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/\s*<script[^>]*id="testline-faq-ld"[^>]*>[\s\S]*?<\/script>/gi, '');
 
   const normalizedClientId = adSenseClientId
     ? adSenseClientId.startsWith('ca-')

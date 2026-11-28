@@ -47,7 +47,6 @@ export const TopBar = memo(function TopBar({
 
   const appMenuItems: Array<{ id: KnownAppPage; label: string }> = [
     { id: 'chrome-extension', label: 'Extension' },
-    { id: 'api', label: 'API' },
   ];
 
   const companyMenuItems: Array<{ id: KnownAppPage; label: string }> = [
@@ -56,7 +55,7 @@ export const TopBar = memo(function TopBar({
     { id: 'privacy', label: t.nav.privacy },
   ];
 
-  const isAppPageActive = activePage === 'chrome-extension' || activePage === 'api';
+  const isAppPageActive = activePage === 'chrome-extension';
 
   const isCompanyPageActive =
     activePage === 'about' || activePage === 'contact' || activePage === 'privacy';

@@ -24,9 +24,9 @@ export const enPack: TranslationPack = {
   },
   seo: {
     home: {
-      title: 'TestLine — Internet Speed Test & Public IP Lookup',
+      title: 'TestLine Speed Test — Free Internet Speed Test & What Is My IP',
       description:
-        'Test your internet download & upload speed, ping, and jitter, and check what is my IP address (IPv4/IPv6), ISP location, DNS latency, and VPN status.',
+        'Free internet speed test: check download & upload speed, ping and jitter in seconds, plus your public IPv4/IPv6 address, ISP, location and VPN status. No sign-up.',
       keywords:
         'internet speed test, what is my ip, what is my ip address, public ip address, download speed, upload speed, ping test, latency, jitter, bufferbloat, ipv4, ipv6, ip location, isp lookup, asn lookup, reverse dns, vpn detection, proxy check',
       breadcrumbLabel: 'Speed Test',
@@ -54,14 +54,6 @@ export const enPack: TranslationPack = {
       keywords:
         'testline chrome extension, speed test chrome extension, manifest v3 speed test, download upload speed extension, pdf speed report extension',
       breadcrumbLabel: 'Chrome Extension',
-    },
-    api: {
-      title: 'TestLine Site Data API & Claude Integration Docs | TestLine',
-      description:
-        'Developer documentation for the TestLine Site Data API (/api/v1): scoped READ and WRITE API keys, Claude connection instructions, and cURL, JavaScript, and Python snippets.',
-      keywords:
-        'testline api, site data api, claude api integration, openapi blog api, read write api keys, testline developer docs',
-      breadcrumbLabel: 'API',
     },
     about: {
       title: 'About TestLine — Speed Test & IP Diagnostics Tool',

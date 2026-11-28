@@ -158,7 +158,6 @@ async function buildSitemapXml(origin: string): Promise<string> {
     { path: '/', lastmod: today, changefreq: 'daily', priority: '1.0' },
     { path: '/blog', lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { path: '/news', lastmod: today, changefreq: 'hourly', priority: '0.8' },
-    { path: '/api', lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { path: '/chrome-extension', lastmod: today, changefreq: 'monthly', priority: '0.8' },
     ...customBlogs.map((post) => ({
       path: `/blog/${encodeURIComponent(post.slug)}`,
@@ -168,7 +167,7 @@ async function buildSitemapXml(origin: string): Promise<string> {
     })),
     ...BLOG_POSTS.map((post) => ({
       path: `/blog/${encodeURIComponent(post.slug)}`,
-      lastmod: post.publishedDateIso || '2026-11-15',
+      lastmod: post.updatedDateIso || post.publishedDateIso || '2026-11-15',
       changefreq: 'monthly',
       priority: '0.8',
     })),
@@ -1111,36 +1110,6 @@ async function startServer() {
       }
     }
     res.status(404).json({ error: 'Chrome extension ZIP archive not found' });
-  });
-
-  // Verified binary download endpoint for the TestLine Site Data API Guide PDF (for Claude)
-  app.get('/downloads/testline-api-guide-for-claude.pdf', async (_req: Request, res: Response) => {
-    const candidates = [
-      path.join(__dirname, 'public', 'downloads', 'testline-api-guide-for-claude.pdf'),
-      path.join(__dirname, 'dist', 'downloads', 'testline-api-guide-for-claude.pdf'),
-    ];
-    for (const candidate of candidates) {
-      try {
-        const pdfBuffer = await fs.readFile(candidate);
-        if (
-          pdfBuffer.length > 500 &&
-          pdfBuffer.subarray(0, 4).toString('ascii') === '%PDF'
-        ) {
-          res.set({
-            'Content-Type': 'application/pdf',
-            'Content-Disposition': 'attachment; filename="testline-api-guide-for-claude.pdf"',
-            'Content-Length': String(pdfBuffer.length),
-            'Cache-Control': 'public, max-age=300',
-            'X-Content-Type-Options': 'nosniff',
-          });
-          res.status(200).send(pdfBuffer);
-          return;
-        }
-      } catch {
-        // Try next path
-      }
-    }
-    res.status(404).json({ error: 'API guide PDF not found' });
   });
 
   // Dynamic SEO & GEO/LLM crawler files (supports ?download=1 for direct browser download)
