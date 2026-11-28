@@ -1,0 +1,81 @@
+name: Telegram change
+
+on:
+  repository_dispatch:
+    types: [telegram-change]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-change
+  cancel-in-progress: false
+
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHAT_ID: ${{ github.event.client_payload.chat_id }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
+      - name: Claude se change karwana
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You are editing the website in this repository (React + Vite, hosted on Cloudflare Pages).
+            The site owner sent this change request from Telegram:
+
+            <request>
+            ${{ github.event.client_payload.instruction }}
+            </request>
+
+            Make only the change that was asked for, keeping the existing style.
+            Do not touch .github/, telegram-bot/, secrets, or API key files.
+            Do not commit or push; a later step does that.
+            After editing, run `bun run lint` and `bun run build` and fix any errors you caused.
+          claude_args: |
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(bun run lint),Bash(bun run build)"
+
+      - name: Build check
+        run: bun run lint && bun run build
+
+      - name: Commit aur push
+        id: push
+        run: |
+          git config user.name "telegram-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git restore --staged . 2>/dev/null || true
+          git checkout -- .github telegram-bot 2>/dev/null || true
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Telegram change: $(echo "$INSTRUCTION" | head -c 60)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+        env:
+          INSTRUCTION: ${{ github.event.client_payload.instruction }}
+
+      - name: Telegram par result
+        if: always()
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ job.status }}" != "success" ]; then
+            TEXT="❌ Change fail ho gaya, website par kuch push nahi hua. Details: $RUN_URL"
+          elif [ "${{ steps.push.outputs.changed }}" = "true" ]; then
+            TEXT="✅ Change push ho gaya (commit ${{ steps.push.outputs.sha }}). Cloudflare 1-2 minute mein deploy kar dega."
+          else
+            TEXT="ℹ️ Koi file change nahi hui. Request thori aur wazeh likh kar dobara bhejein."
+          fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=${TEXT}" > /dev/null
