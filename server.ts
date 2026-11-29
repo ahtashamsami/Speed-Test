@@ -320,7 +320,7 @@ function buildLlmsFullTxt(origin: string): string {
 | Download Speed | 3 parallel 25 MB HTTP streams (10s window) | 25+ Mbps (4K) / 100+ Mbps (Multi-user) | Streaming, downloads, cloud sync |
 | Upload Speed | 2 parallel 10 MB XHR POST streams | 10+ Mbps (HD calls) / 25+ Mbps (Creator) | Video calls, backups, live streaming |
 | Ping & Unloaded Latency | 5 sequential 0-byte Cloudflare RTT probes | < 30 ms (Low) / 30–60 ms (Normal) | Online gaming, VoIP, web apps |
-| Jitter & Bufferbloat | Mean consecutive RTT variance across probes | < 10 ms (Stable) / > 25 ms (Congested) | Audio/video stability under load |
+| Jitter | Mean consecutive RTT variance across probes | < 10 ms (Stable) / > 25 ms (Congested) | Audio/video stability under load |
 | DoH DNS Latency | Encrypted HTTPS JSON query to 1.1.1.1 | < 40 ms | Fast domain name resolution |
 | Public IPv4 & IPv6 | Dual-stack client & edge probing | IPv4 + IPv6 + Reverse DNS (PTR) | What is my IP, CGNAT & routing audit |
 | IP Location, ISP & ASN | Registry & multi-provider IP lookup | City, Region, Country, ISP, ASN | Network troubleshooting & routing |

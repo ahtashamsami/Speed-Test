@@ -147,12 +147,12 @@ export function buildSsrRootMarkup(
       </section>
       <section>
         <h2>${escapeHtml(enPack.faq.tableTitle)}</h2>
-        <p>${escapeHtml(enPack.faq.tableSubtitle)}</p>
+        ${enPack.faq.tableSubtitle ? `<p>${escapeHtml(enPack.faq.tableSubtitle)}</p>` : ''}
         <table><thead><tr><th>${escapeHtml(enPack.faq.colMetric)}</th><th>${escapeHtml(enPack.faq.colMethod)}</th><th>${escapeHtml(enPack.faq.colThreshold)}</th><th>${escapeHtml(enPack.faq.colImpact)}</th></tr></thead><tbody>${benchmarkRows}</tbody></table>
       </section>
       <section>
         <h2>${escapeHtml(enPack.faq.faqTitle)}</h2>
-        <p>${escapeHtml(enPack.faq.faqSubtitle)}</p>
+        ${enPack.faq.faqSubtitle ? `<p>${escapeHtml(enPack.faq.faqSubtitle)}</p>` : ''}
         ${faqHtml}
       </section>
     `);
