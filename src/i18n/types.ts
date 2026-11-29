@@ -307,7 +307,7 @@ export interface TranslationPack {
   };
   faq: {
     tableTitle: string;
-    tableSubtitle: string;
+    tableSubtitle?: string;
     readGuidesLink: string;
     colMetric: string;
     colMethod: string;
@@ -320,7 +320,7 @@ export interface TranslationPack {
       standardUse: string;
     }>;
     faqTitle: string;
-    faqSubtitle: string;
+    faqSubtitle?: string;
     newsLink: string;
     methodologyLink: string;
     gdprLink: string;

@@ -27,9 +27,11 @@ export const FaqAndAeoSection = memo(function FaqAndAeoSection({
             >
               {t.faq.tableTitle}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
-              {t.faq.tableSubtitle}
-            </p>
+            {t.faq.tableSubtitle && (
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
+                {t.faq.tableSubtitle}
+              </p>
+            )}
           </div>
           <a
             href="/blog"
@@ -82,9 +84,11 @@ export const FaqAndAeoSection = memo(function FaqAndAeoSection({
             <h2 className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
               {t.faq.faqTitle}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              {t.faq.faqSubtitle}
-            </p>
+            {t.faq.faqSubtitle && (
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                {t.faq.faqSubtitle}
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
             <a

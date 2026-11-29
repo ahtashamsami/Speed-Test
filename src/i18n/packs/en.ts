@@ -24,7 +24,7 @@ export const enPack: TranslationPack = {
   },
   seo: {
     home: {
-      title: 'TestLine Speed Test — Free Internet Speed Test & What Is My IP',
+      title: 'TestLine Speed Test | Free Internet Speed Test & What Is My IP',
       description:
         'Free internet speed test: check download & upload speed, ping and jitter in seconds, plus your public IPv4/IPv6 address, ISP, location and VPN status. No sign-up.',
       keywords:
@@ -153,7 +153,7 @@ export const enPack: TranslationPack = {
   hero: {
     title: 'Internet Speed Test & Public IP Lookup',
     subtitle:
-      'Check download & upload speed, ping, and jitter—plus your IPv4/IPv6 address, ISP location, DNS latency, and VPN status.',
+      'Check download & upload speed, ping, and jitter, plus your IPv4/IPv6 address, ISP location, DNS latency, and VPN status.',
     speedUnitAria: 'Speed unit',
     autoTooltip: 'Automatically uses Mbps below 100 Mbps and MB/s at 100 Mbps or higher',
     auto: 'Auto',
@@ -422,9 +422,7 @@ export const enPack: TranslationPack = {
     desktopPause: 'Pause',
   },
   faq: {
-    tableTitle: 'Internet Speed Test & IP Lookup Reference',
-    tableSubtitle:
-      'TestLine by ECORZO LLC measures live ISP download/upload bandwidth, ping latency, jitter, public IPv4/IPv6 addresses, IP geolocation, DNS speed, and VPN or proxy flags.',
+    tableTitle: 'Measurement Methods & Thresholds',
     readGuidesLink: 'Read 10 Speed & IP Guides',
     colMetric: 'Metric',
     colMethod: 'Measurement Method',
@@ -450,7 +448,7 @@ export const enPack: TranslationPack = {
         standardUse: 'Online gaming, VoIP, web responsiveness',
       },
       {
-        metric: 'Jitter & Bufferbloat Sensitivity',
+        metric: 'Jitter',
         method: 'Mean consecutive RTT variance across probes',
         optimal: '< 10 ms (Stable) · > 25 ms (Congested)',
         standardUse: 'Audio/video stability under load',
@@ -459,18 +457,16 @@ export const enPack: TranslationPack = {
         metric: 'DoH DNS Latency & PTR Lookup',
         method: 'Encrypted 1.1.1.1 query + Reverse DNS PTR',
         optimal: '< 40 ms DNS resolution',
-        standardUse: 'Domain lookup speed & carrier verification',
+        standardUse: 'Domain lookup speed, carrier hostname for your IP',
       },
       {
         metric: 'Dual-Stack IP, Geo & VPN Status',
         method: 'IPv4/IPv6 + ISP/ASN + Header/Timezone audit',
         optimal: 'Direct ISP IP or verified VPN exit node',
-        standardUse: 'What is my IP, IP location, proxy/VPN check',
+        standardUse: 'Your public IP, its location, proxy/VPN check',
       },
     ],
     faqTitle: 'Frequently Asked Questions',
-    faqSubtitle:
-      'Direct answers on internet speed testing, what is my IP, IP location, VPN status, and privacy',
     newsLink: 'Security & Network News',
     methodologyLink: 'Full Methodology',
     gdprLink: 'GDPR & Data Policy',
@@ -478,20 +474,20 @@ export const enPack: TranslationPack = {
       {
         question: 'How fast is my internet download and upload speed?',
         answer:
-          'Click the Start Speed Test play button to measure your real-time ISP download speed and upload speed in Mbps or MB/s. TestLine runs 3 parallel 25 MB download streams over 10 seconds and 2 parallel 10 MB upload streams against Cloudflare edge servers to verify streaming, gaming, and file transfer speeds.',
+          'Click the Start Speed Test button to measure your download and upload speed in Mbps or MB/s. TestLine runs 3 parallel 25 MB download streams over 10 seconds and 2 parallel 10 MB upload streams against Cloudflare edge servers.',
       },
       {
         question: 'What is my public IPv4 and IPv6 address?',
         answer:
-          'When you start a test on TestLine, dual-stack network probing detects both your public IPv4 address and IPv6 address side by side with one-click copy buttons, along with your IP location (city, region, country), Internet Service Provider (ISP), and Autonomous System Number (ASN).',
+          'When you start a test, TestLine detects your public IPv4 and IPv6 addresses and shows them side by side, each with a copy button. It also shows your IP location (city, region, country), your Internet Service Provider (ISP) and its Autonomous System Number (ASN).',
       },
       {
-        question: 'What are good ping, jitter, and unloaded vs. loaded latency (bufferbloat) scores?',
+        question: 'What are good ping, jitter, and bufferbloat scores?',
         answer:
           'Unloaded ping under 30 ms and jitter below 10 ms deliver smooth video calls and online gaming. When latency spikes sharply during heavy downloads or uploads (loaded latency), that difference indicates bufferbloat, which causes voice stutter and lag even on high-Mbps fiber plans.',
       },
       {
-        question: 'How accurate is IP geolocation for checking my IP location?',
+        question: 'How accurate is IP geolocation?',
         answer:
           'IP location lookup maps your public IP block to its registered country, region, and city using ISP and regional registry records. City-level IP geolocation is generally accurate for routing and regional diagnostics, though it never reveals your exact street address.',
       },
@@ -503,17 +499,17 @@ export const enPack: TranslationPack = {
       {
         question: 'What is DNS-over-HTTPS (DoH) latency and Reverse DNS (PTR) lookup?',
         answer:
-          'DNS-over-HTTPS (DoH) latency measures how quickly your network resolves domain names over encrypted HTTPS via Cloudflare 1.1.1.1, while Reverse DNS (PTR) lookup displays the canonical carrier or server hostname assigned to your public IP address.',
+          'DoH latency is how quickly your network resolves domain names over encrypted HTTPS via Cloudflare 1.1.1.1. A reverse DNS (PTR) lookup shows the carrier or server hostname assigned to your public IP address.',
       },
       {
         question: 'Does ECORZO LLC log or store my IP address or speed test results?',
         answer:
-          'No. Speed tests and IP lookups run only when you initiate a test, are processed ephemerally in memory, and are never sold or stored in permanent user profiles. Recent run history stays strictly inside your own browser storage, and exported PDF reports are generated locally on your device.',
+          "No. TestLine has no backend database and writes no request logs of its own. The site is hosted on Cloudflare, which processes each request (including your IP address) to deliver the page and keeps short-term traffic analytics under its own privacy policy. Speed tests and IP lookups run only when you initiate a test, are processed in memory, and are never sold or stored in permanent user profiles. Recent run history stays in your own browser storage, and exported PDF reports are generated locally on your device.",
       },
       {
         question: 'Can I use TestLine as a mobile app or play offline if my internet drops?',
         answer:
-          'Yes. TestLine is an installable Progressive Web App (PWA) for Android, iOS, and desktop. Whenever your device loses internet connectivity, TestLine automatically launches the Signal Runner jump-and-run game so you can play until your connection comes back online.',
+          "Yes. TestLine is an installable Progressive Web App (PWA) for Android, iOS, and desktop. When your device loses its connection, TestLine automatically opens the Signal Runner jump-and-run game, which you can play until you're back online.",
       },
     ],
   },
