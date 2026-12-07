@@ -472,10 +472,15 @@ export function renderRouteHtmlSnapshot(options: {
   }
 
   const statusCode = effectivePage === 'not-found' ? 404 : 200;
+  // Daily Hot News posts are short auto-generated summaries of third-party stories
+  // (often the same story on several days). Keep them out of Google's index so they
+  // don't dilute the site's quality signals, but let crawlers follow their links.
   const robotsContent =
     statusCode === 404
       ? 'noindex, nofollow'
-      : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+      : activeBlogPost?.isDailyHotNews
+        ? 'noindex, follow'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
   let title = EXTRA_UI_STRINGS.en.notFound.seoTitle;
   let description = EXTRA_UI_STRINGS.en.notFound.seoDescription;

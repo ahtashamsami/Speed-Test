@@ -101,7 +101,9 @@ export function applyRouteSeo(
   upsertMetaTag(
     'name',
     'robots',
-    'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    page === 'blog' && activeBlogPost?.isDailyHotNews
+      ? 'noindex, follow'
+      : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
   );
 
   if (page === 'blog' && activeBlogPost) {
