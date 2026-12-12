@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AppPage } from '../components/TopBar';
 import { BLOG_POSTS, type BlogPost } from '../data/blogPosts';
-import { getUtcDateKey, pickAndMergeDailyBlogs } from '../utils/dailyBlogGenerator';
+import {
+  DAILY_HOT_NEWS_BLOGS_ENABLED,
+  getUtcDateKey,
+  pickAndMergeDailyBlogs,
+} from '../utils/dailyBlogGenerator';
 
 export interface NewsItem {
   id: string;
@@ -122,6 +126,15 @@ function writeCachedNews(payload: NewsApiResponse): string {
 }
 
 function readCachedDailyBlogs(): BlogPost[] {
+  if (!DAILY_HOT_NEWS_BLOGS_ENABLED) {
+    // Drop posts cached in the visitor's browser from when the digest was on
+    try {
+      localStorage.removeItem(CACHED_DAILY_BLOGS_STORAGE_KEY);
+    } catch {
+      // Ignore storage access failures
+    }
+    return [];
+  }
   try {
     const raw = localStorage.getItem(CACHED_DAILY_BLOGS_STORAGE_KEY);
     if (!raw) return [];
@@ -331,16 +344,18 @@ export function useFeedNotifications(activePage: AppPage, isOnline: boolean) {
     try {
       const [apiNewsSettled, blogsSettled] = await Promise.allSettled([
         fetchNewsFromApi(forceRefresh),
-        fetch(forceRefresh ? '/api/daily-blogs?refresh=1' : '/api/daily-blogs', {
-          cache: 'no-store',
-          headers: { Accept: 'application/json' },
-        }),
+        DAILY_HOT_NEWS_BLOGS_ENABLED
+          ? fetch(forceRefresh ? '/api/daily-blogs?refresh=1' : '/api/daily-blogs', {
+              cache: 'no-store',
+              headers: { Accept: 'application/json' },
+            })
+          : Promise.resolve(null),
       ]);
 
       let serverDailyBlogsLoaded = false;
       let baselineDailyBlogs: BlogPost[] = readCachedDailyBlogs();
 
-      if (blogsSettled.status === 'fulfilled' && blogsSettled.value.ok) {
+      if (blogsSettled.status === 'fulfilled' && blogsSettled.value && blogsSettled.value.ok) {
         const contentType = blogsSettled.value.headers.get('content-type') || '';
         if (contentType.includes('json')) {
           const parsedDaily = (await blogsSettled.value.json()) as DailyBlogsApiResponse;
@@ -355,7 +370,7 @@ export function useFeedNotifications(activePage: AppPage, isOnline: boolean) {
       }
 
       // On static hosting (e.g. Cloudflare), try the build-time daily-blogs.json snapshot as seed
-      if (!serverDailyBlogsLoaded) {
+      if (!serverDailyBlogsLoaded && DAILY_HOT_NEWS_BLOGS_ENABLED) {
         try {
           const staticRes = await fetch('/daily-blogs.json', {
             cache: 'no-cache',
@@ -460,7 +475,7 @@ export function useFeedNotifications(activePage: AppPage, isOnline: boolean) {
       void fetchFeedsAndDailyBlogs(false);
       return;
     }
-    if (activePage === 'blog') {
+    if (activePage === 'blog' && DAILY_HOT_NEWS_BLOGS_ENABLED) {
       const todayKey = getUtcDateKey();
       const todayCount = dailyBlogs.filter((p) => p.dailyDateKey === todayKey).length;
       if (todayCount < 2 && blogRetryDateRef.current !== todayKey) {

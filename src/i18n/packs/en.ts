@@ -343,11 +343,11 @@ export const enPack: TranslationPack = {
     hoursAgo: '{n}h ago',
   },
   blog: {
-    eyebrow: 'TestLine Guides & Daily Hot News Digest',
+    eyebrow: 'TestLine Guides',
     articlesCountSuffix: 'Articles',
     title: 'Internet Speed, IP Diagnostics & Daily Briefings',
     subtitle:
-      'In-depth guides on internet speed, IPv4/IPv6, IP scams, IP location, and VPN detection—plus 2 daily hot news articles automatically curated from our live RSS feeds.',
+      'In-depth guides on internet speed, IPv4/IPv6, IP scams, IP location, and VPN detection.',
     searchPlaceholder: 'Search {n} articles...',
     searchAria: 'Search blog articles',
     allLabel: 'All',

@@ -13,6 +13,14 @@ export interface DailyNewsCandidate {
   publishedTs: number;
 }
 
+/**
+ * Master switch for the automated news-to-blog digest ("Daily Hot News" posts).
+ * Turned off: no new posts are generated from RSS news, and previously generated
+ * ones are no longer listed or pre-rendered. The News page itself is unaffected.
+ * Set to true to turn the digest back on.
+ */
+export const DAILY_HOT_NEWS_BLOGS_ENABLED = false;
+
 const HOT_NEWS_KEYWORDS = [
   'zero-day',
   'vulnerability',
@@ -258,6 +266,10 @@ export function pickAndMergeDailyBlogs(
   const todayKey = options?.dateKey ?? getUtcDateKey(nowMs);
   const forceRefreshToday = options?.forceRefreshToday ?? false;
   const maxRetained = options?.maxRetainedPosts ?? 30;
+
+  if (!DAILY_HOT_NEWS_BLOGS_ENABLED) {
+    return { dateKey: todayKey, blogs: [], generatedToday: false };
+  }
 
   const validExisting = existingBlogs.filter((p) => p && p.isDailyHotNews && p.slug);
   const existingToday = validExisting.filter((p) => p.dailyDateKey === todayKey);

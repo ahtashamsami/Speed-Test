@@ -19,7 +19,11 @@ import {
   createSiteDataApiRouter,
   loadCustomBlogsFromDisk,
 } from './src/server/siteDataApi';
-import { getUtcDateKey, pickAndMergeDailyBlogs } from './src/utils/dailyBlogGenerator';
+import {
+  DAILY_HOT_NEWS_BLOGS_ENABLED,
+  getUtcDateKey,
+  pickAndMergeDailyBlogs,
+} from './src/utils/dailyBlogGenerator';
 import { renderRouteHtmlSnapshot } from './src/utils/ssrRenderer';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -953,6 +957,9 @@ async function ensureDailyHotNewsBlogs(forceRefreshToday = false): Promise<{
   blogs: BlogPost[];
 }> {
   const todayKey = getUtcDateKey();
+  if (!DAILY_HOT_NEWS_BLOGS_ENABLED) {
+    return { dateKey: todayKey, updatedAt: new Date().toISOString(), blogs: [] };
+  }
   const existing = await loadDailyBlogsFromDisk();
   const existingToday = existing.filter((p) => p.dailyDateKey === todayKey);
 
