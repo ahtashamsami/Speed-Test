@@ -312,7 +312,7 @@ export const fiPack: TranslationPack = {
   blog: {
     eyebrow: 'TestLine-oppaat',
     articlesCountSuffix: 'Artikkelia',
-    title: 'Internetin nopeus, IP-diagnostiikka & Päivän katsaukset',
+    title: 'Internetin nopeus & IP-diagnostiikka',
     subtitle:
       'Syvällisiä oppaita internetin nopeudesta, IPv4/IPv6-osoitteista, IP-huijauksista, IP-paikannuksesta ja VPN-tunnistuksesta.',
     searchPlaceholder: 'Hae {n} artikkelista...',

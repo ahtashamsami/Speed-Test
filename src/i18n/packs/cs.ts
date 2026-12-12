@@ -312,7 +312,7 @@ export const csPack: TranslationPack = {
   blog: {
     eyebrow: 'Průvodce TestLine',
     articlesCountSuffix: 'Článků',
-    title: 'Rychlost internetu, IP diagnostika & Denní přehledy',
+    title: 'Rychlost internetu & IP diagnostika',
     subtitle:
       'Podrobné články o rychlosti internetu, IPv4/IPv6, IP podvodech, geolokaci IP a detekci VPN.',
     searchPlaceholder: 'Hledat v {n} článcích...',

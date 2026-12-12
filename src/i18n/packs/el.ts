@@ -312,7 +312,7 @@ export const elPack: TranslationPack = {
   blog: {
     eyebrow: 'Οδηγοί TestLine',
     articlesCountSuffix: 'Άρθρα',
-    title: 'Ταχύτητα Internet, Διαγνωστικά IP & Ημερήσιες Ενημερώσεις',
+    title: 'Ταχύτητα Internet & Διαγνωστικά IP',
     subtitle:
       'Αναλυτικοί οδηγοί για ταχύτητα internet, IPv4/IPv6, απάτες IP, τοποθεσία IP και ανίχνευση VPN.',
     searchPlaceholder: 'Αναζήτηση σε {n} άρθρα...',

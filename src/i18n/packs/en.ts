@@ -345,7 +345,7 @@ export const enPack: TranslationPack = {
   blog: {
     eyebrow: 'TestLine Guides',
     articlesCountSuffix: 'Articles',
-    title: 'Internet Speed, IP Diagnostics & Daily Briefings',
+    title: 'Internet Speed & IP Diagnostics',
     subtitle:
       'In-depth guides on internet speed, IPv4/IPv6, IP scams, IP location, and VPN detection.',
     searchPlaceholder: 'Search {n} articles...',

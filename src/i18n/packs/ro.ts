@@ -312,7 +312,7 @@ export const roPack: TranslationPack = {
   blog: {
     eyebrow: 'Ghiduri TestLine',
     articlesCountSuffix: 'Articole',
-    title: 'Viteză Internet, Diagnostic IP & Buletine Zilnice',
+    title: 'Viteză Internet & Diagnostic IP',
     subtitle:
       'Ghiduri detaliate despre viteza internetului, IPv4/IPv6, fraude IP, locație IP și detecție VPN.',
     searchPlaceholder: 'Caută în {n} articole...',

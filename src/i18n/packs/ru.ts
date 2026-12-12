@@ -312,7 +312,7 @@ export const ruPack: TranslationPack = {
   blog: {
     eyebrow: 'Руководства TestLine',
     articlesCountSuffix: 'Статей',
-    title: 'Скорость Интернета, Диагностика IP и Ежедневные Сводки',
+    title: 'Скорость Интернета и Диагностика IP',
     subtitle:
       'Подробные статьи о скорости интернета, IPv4/IPv6, IP-мошенничестве, геолокации и проверке VPN.',
     searchPlaceholder: 'Поиск по {n} статьям...',
