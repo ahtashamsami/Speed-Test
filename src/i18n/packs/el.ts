@@ -310,11 +310,11 @@ export const elPack: TranslationPack = {
     hoursAgo: 'πριν {n}ώ',
   },
   blog: {
-    eyebrow: 'Οδηγοί TestLine & Ημερήσια Σύνοψη Επικαιρότητας',
+    eyebrow: 'Οδηγοί TestLine',
     articlesCountSuffix: 'Άρθρα',
     title: 'Ταχύτητα Internet, Διαγνωστικά IP & Ημερήσιες Ενημερώσεις',
     subtitle:
-      'Αναλυτικοί οδηγοί για ταχύτητα internet, IPv4/IPv6, απάτες IP, τοποθεσία IP και ανίχνευση VPN — συν 2 κορυφαία άρθρα ημέρας επιλεγμένα αυτόματα από τις ροές RSS μας.',
+      'Αναλυτικοί οδηγοί για ταχύτητα internet, IPv4/IPv6, απάτες IP, τοποθεσία IP και ανίχνευση VPN.',
     searchPlaceholder: 'Αναζήτηση σε {n} άρθρα...',
     searchAria: 'Αναζήτηση άρθρων ιστολογίου',
     allLabel: 'Όλα',

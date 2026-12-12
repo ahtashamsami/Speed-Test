@@ -308,11 +308,11 @@ export const frPack: TranslationPack = {
     hoursAgo: 'il y a {n} h',
   },
   blog: {
-    eyebrow: 'Guides TestLine & Synthèse Quotidienne',
+    eyebrow: 'Guides TestLine',
     articlesCountSuffix: 'Articles',
     title: 'Débit Internet, Diagnostic IP & Briefings Quotidiens',
     subtitle:
-      'Guides complets sur le débit, IPv4/IPv6, arnaques IP, géolocalisation et détection VPN — plus 2 actualités brûlantes sélectionnées chaque jour depuis nos flux RSS.',
+      'Guides complets sur le débit, IPv4/IPv6, arnaques IP, géolocalisation et détection VPN.',
     searchPlaceholder: 'Rechercher parmi {n} articles...',
     searchAria: 'Rechercher des articles de blog',
     allLabel: 'Tous',

@@ -310,11 +310,11 @@ export const ruPack: TranslationPack = {
     hoursAgo: '{n}ч назад',
   },
   blog: {
-    eyebrow: 'Руководства TestLine и Ежедневный Дайджест',
+    eyebrow: 'Руководства TestLine',
     articlesCountSuffix: 'Статей',
     title: 'Скорость Интернета, Диагностика IP и Ежедневные Сводки',
     subtitle:
-      'Подробные статьи о скорости интернета, IPv4/IPv6, IP-мошенничестве, геолокации и проверке VPN — плюс 2 главные новости дня из живых RSS-лент.',
+      'Подробные статьи о скорости интернета, IPv4/IPv6, IP-мошенничестве, геолокации и проверке VPN.',
     searchPlaceholder: 'Поиск по {n} статьям...',
     searchAria: 'Поиск по статьям блога',
     allLabel: 'Все',

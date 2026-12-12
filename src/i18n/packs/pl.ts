@@ -310,11 +310,11 @@ export const plPack: TranslationPack = {
     hoursAgo: '{n}g temu',
   },
   blog: {
-    eyebrow: 'Poradniki TestLine & Codzienny Przegląd Wiadomości',
+    eyebrow: 'Poradniki TestLine',
     articlesCountSuffix: 'Artykułów',
     title: 'Prędkość Internetu, Diagnostyka IP & Przegląd Dnia',
     subtitle:
-      'Szczegółowe poradniki o prędkości łącza, IPv4/IPv6, oszustwach IP, geolokalizacji i wykrywaniu VPN—oraz 2 codzienne gorące artykuły z naszych kanałów RSS.',
+      'Szczegółowe poradniki o prędkości łącza, IPv4/IPv6, oszustwach IP, geolokalizacji i wykrywaniu VPN.',
     searchPlaceholder: 'Szukaj wśród {n} artykułów...',
     searchAria: 'Szukaj artykułów na blogu',
     allLabel: 'Wszystkie',

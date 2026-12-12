@@ -310,11 +310,11 @@ export const itPack: TranslationPack = {
     hoursAgo: '{n}h fa',
   },
   blog: {
-    eyebrow: 'Guide TestLine & Rassegna Quotidiana',
+    eyebrow: 'Guide TestLine',
     articlesCountSuffix: 'Articoli',
     title: 'Velocità Internet, Diagnostica IP & Bollettini Giornalieri',
     subtitle:
-      'Guide approfondite su velocità di rete, IPv4/IPv6, truffe IP, posizione IP e rilevamento VPN—oltre a 2 notizie calde al giorno selezionate automaticamente dai nostri feed RSS.',
+      'Guide approfondite su velocità di rete, IPv4/IPv6, truffe IP, posizione IP e rilevamento VPN.',
     searchPlaceholder: 'Cerca tra {n} articoli...',
     searchAria: 'Cerca articoli del blog',
     allLabel: 'Tutti',

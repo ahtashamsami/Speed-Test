@@ -310,11 +310,11 @@ export const dePack: TranslationPack = {
     hoursAgo: 'vor {n} Std.',
   },
   blog: {
-    eyebrow: 'TestLine-Ratgeber & Tägliche Top-News',
+    eyebrow: 'TestLine-Ratgeber',
     articlesCountSuffix: 'Artikel',
     title: 'Internet-Speed, IP-Diagnose & Tägliche Briefings',
     subtitle:
-      'Ausführliche Ratgeber zu Internetgeschwindigkeit, IPv4/IPv6, IP-Betrug, Standortbestimmung und VPN-Erkennung – plus täglich 2 automatisch kuratierte Top-News aus unseren RSS-Feeds.',
+      'Ausführliche Ratgeber zu Internetgeschwindigkeit, IPv4/IPv6, IP-Betrug, Standortbestimmung und VPN-Erkennung.',
     searchPlaceholder: '{n} Artikel durchsuchen...',
     searchAria: 'Blog-Artikel durchsuchen',
     allLabel: 'Alle',

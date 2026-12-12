@@ -310,11 +310,11 @@ export const ptPack: TranslationPack = {
     hoursAgo: 'há {n}h',
   },
   blog: {
-    eyebrow: 'Guias TestLine & Resumo Diário de Notícias',
+    eyebrow: 'Guias TestLine',
     articlesCountSuffix: 'Artigos',
     title: 'Velocidade da Internet, Diagnóstico IP e Boletins Diários',
     subtitle:
-      'Guias completos sobre velocidade de internet, IPv4/IPv6, golpes de IP, localização IP e detecção de VPN—além de 2 notícias diárias curadas automaticamente dos nossos feeds RSS.',
+      'Guias completos sobre velocidade de internet, IPv4/IPv6, golpes de IP, localização IP e detecção de VPN.',
     searchPlaceholder: 'Pesquisar {n} artigos...',
     searchAria: 'Pesquisar artigos do blog',
     allLabel: 'Todos',
