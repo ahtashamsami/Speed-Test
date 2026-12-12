@@ -312,7 +312,7 @@ export const dePack: TranslationPack = {
   blog: {
     eyebrow: 'TestLine-Ratgeber',
     articlesCountSuffix: 'Artikel',
-    title: 'Internet-Speed, IP-Diagnose & Tägliche Briefings',
+    title: 'Internet-Speed & IP-Diagnose',
     subtitle:
       'Ausführliche Ratgeber zu Internetgeschwindigkeit, IPv4/IPv6, IP-Betrug, Standortbestimmung und VPN-Erkennung.',
     searchPlaceholder: '{n} Artikel durchsuchen...',

@@ -303,7 +303,7 @@ export const esPack: TranslationPack = {
   blog: {
     eyebrow: 'Guías TestLine',
     articlesCountSuffix: 'Artículos',
-    title: 'Velocidad de Internet, Diagnóstico IP y Resúmenes Diarios',
+    title: 'Velocidad de Internet y Diagnóstico IP',
     subtitle:
       'Guías detalladas sobre velocidad, IPv4/IPv6, estafas IP, ubicación y detección VPN.',
     searchPlaceholder: 'Buscar entre {n} artículos...',

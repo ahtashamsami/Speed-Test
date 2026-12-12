@@ -310,7 +310,7 @@ export const frPack: TranslationPack = {
   blog: {
     eyebrow: 'Guides TestLine',
     articlesCountSuffix: 'Articles',
-    title: 'Débit Internet, Diagnostic IP & Briefings Quotidiens',
+    title: 'Débit Internet & Diagnostic IP',
     subtitle:
       'Guides complets sur le débit, IPv4/IPv6, arnaques IP, géolocalisation et détection VPN.',
     searchPlaceholder: 'Rechercher parmi {n} articles...',

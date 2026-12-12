@@ -309,7 +309,7 @@ export const ukPack: TranslationPack = {
   blog: {
     eyebrow: 'Посібники TestLine',
     articlesCountSuffix: 'Статей',
-    title: 'Швидкість Інтернету, IP-діагностика та Щоденні Зведення',
+    title: 'Швидкість Інтернету та IP-діагностика',
     subtitle:
       'Детальні посібники щодо швидкості інтернету, IPv4/IPv6, IP-шахрайства, геолокації й перевірки VPN.',
     searchPlaceholder: 'Пошук серед {n} статей...',

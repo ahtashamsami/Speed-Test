@@ -312,7 +312,7 @@ export const huPack: TranslationPack = {
   blog: {
     eyebrow: 'TestLine Útmutatók',
     articlesCountSuffix: 'Cikk',
-    title: 'Internetsebesség, IP-diagnosztika & Napi Összefoglalók',
+    title: 'Internetsebesség & IP-diagnosztika',
     subtitle:
       'Részletes útmutatók az internetsebességről, IPv4/IPv6-ról, IP-csalásokról, IP-helymeghatározásról és VPN-észlelésről.',
     searchPlaceholder: 'Keresés {n} cikk között...',

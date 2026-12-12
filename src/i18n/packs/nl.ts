@@ -312,7 +312,7 @@ export const nlPack: TranslationPack = {
   blog: {
     eyebrow: 'TestLine Gidsen',
     articlesCountSuffix: 'Artikelen',
-    title: 'Internetsnelheid, IP-Diagnostiek & Dagelijkse Updates',
+    title: 'Internetsnelheid & IP-Diagnostiek',
     subtitle:
       'Diepgaande gidsen over internetsnelheid, IPv4/IPv6, IP-fraude, IP-locatie en VPN-detectie.',
     searchPlaceholder: 'Zoek in {n} artikelen...',

@@ -312,7 +312,7 @@ export const daPack: TranslationPack = {
   blog: {
     eyebrow: 'TestLine-guides',
     articlesCountSuffix: 'Artikler',
-    title: 'Internethastighed, IP-diagnostik & Daglige briefinger',
+    title: 'Internethastighed & IP-diagnostik',
     subtitle:
       'Dybdegående guides om internethastighed, IPv4/IPv6, IP-svindel, IP-lokation og VPN-detektion.',
     searchPlaceholder: 'Søg blandt {n} artikler...',
