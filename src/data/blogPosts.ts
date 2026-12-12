@@ -50,6 +50,210 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
 
 const BASE_BLOG_POSTS: BlogPost[] = [
   {
+    id: 'what-is-cgnat-and-how-to-check',
+    slug: 'what-is-cgnat-and-how-to-check',
+    title: 'What Is CGNAT? How to Check If Your ISP Uses It',
+    category: 'IP Addresses',
+    publishedDate: 'December 12, 2026',
+    publishedDateIso: '2026-12-12',
+    readTime: '6 min read',
+    author: 'TestLine Engineering',
+    summary:
+      'CGNAT means your ISP shares one public IPv4 address between many customers. Learn how to check if you are behind CGNAT, why it breaks port forwarding, and how to fix it.',
+    keyTakeaways: [
+      'Carrier-grade NAT (CGNAT) lets an ISP put many customers behind one shared public IPv4 address because IPv4 addresses have run out.',
+      'You are almost certainly behind CGNAT if the WAN IP on your router is different from the public IP websites see, especially if it starts with 100.64 to 100.127.',
+      'CGNAT breaks port forwarding, hosting and some online gaming. A public IPv4 address from your ISP, IPv6, or a tunnel service are the usual fixes.',
+    ],
+    sections: [
+      {
+        heading: 'Quick Answer: What Is CGNAT?',
+        paragraphs: [
+          'CGNAT (carrier-grade NAT, also called large-scale NAT or LSN) is a technique where your internet provider gives your router a private address and shares one public IPv4 address between many households. It works like the NAT in your home router, but one level higher, inside the ISP network.',
+          'ISPs use CGNAT because the world ran out of new IPv4 addresses. It is standard on mobile networks and increasingly common on home fibre, cable and fixed wireless connections.',
+        ],
+      },
+      {
+        heading: 'How to Check If You Are Behind CGNAT',
+        paragraphs: [
+          'Step 1: Open your router admin page (often 192.168.0.1 or 192.168.1.1) and find the WAN or Internet IP address on the status page.',
+          'Step 2: Run a test on TestLine and note the public IPv4 address it shows.',
+          'Step 3: Compare them. If both addresses are the same, you have your own public IPv4 address and you are not behind CGNAT. If they are different, your traffic is being translated again before it reaches the internet.',
+          'Step 4: Look at the WAN address itself. An address between 100.64.0.0 and 100.127.255.255 is the shared address range reserved for CGNAT (RFC 6598), so that is a clear sign. A WAN address starting with 10., 172.16 to 172.31, or 192.168 means either CGNAT or a second router in front of yours (double NAT).',
+        ],
+      },
+      {
+        heading: 'What CGNAT Breaks',
+        paragraphs: [
+          'Port forwarding stops working, because the ports you open on your router are still blocked by the ISP NAT in front of it. This affects home servers, security camera recorders, remote desktop, game servers and self-hosted apps.',
+          'Online games and consoles may report a strict or moderate NAT type, which can cause failed voice chat or trouble joining some lobbies. Because many customers share your public IP, you can also see more CAPTCHAs or temporary blocks when someone else on the same address misbehaves.',
+          'Normal browsing, streaming and video calls usually work fine behind CGNAT.',
+        ],
+      },
+      {
+        heading: 'How to Get Around CGNAT',
+        paragraphs: [
+          'Ask your ISP for a public IPv4 address. Some providers switch you off CGNAT for free on request, others charge for a static IP add-on.',
+          'Use IPv6. If TestLine shows a public IPv6 address, devices can be reached directly over IPv6, which does not use CGNAT. Many game consoles and apps already prefer it.',
+          'Use a tunnel or overlay network. Services such as Cloudflare Tunnel, Tailscale or ZeroTier, or a small VPS with a VPN, let you reach home devices from outside without any inbound port forwarding.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I know if I am behind CGNAT?',
+        answer:
+          'Compare the WAN IP on your router with the public IP shown on TestLine. If they differ, and especially if the WAN IP is between 100.64.0.0 and 100.127.255.255, your ISP is using CGNAT.',
+      },
+      {
+        question: 'Is CGNAT bad?',
+        answer:
+          'Not for everyday browsing, streaming or calls. It is a problem if you need port forwarding, want to host a server or camera system, or play games that need an open NAT type.',
+      },
+      {
+        question: 'Does a VPN get around CGNAT?',
+        answer:
+          'A normal VPN app changes the IP websites see but does not let others connect in to your home. To reach home devices from outside, use a tunnel service, IPv6, or a VPN provider that offers port forwarding.',
+      },
+      {
+        question: 'Is 100.64.x.x a public IP address?',
+        answer:
+          'No. 100.64.0.0/10 is a shared address range reserved for carrier-grade NAT. A router WAN address in that range means you are behind CGNAT.',
+      },
+    ],
+  },
+  {
+    id: 'how-to-test-vpn-speed-and-latency',
+    slug: 'how-to-test-vpn-speed-and-latency',
+    title: 'How to Test VPN Speed and Latency the Right Way',
+    category: 'VPN IP Status',
+    publishedDate: 'December 12, 2026',
+    publishedDateIso: '2026-12-12',
+    readTime: '6 min read',
+    author: 'TestLine Security Desk',
+    summary:
+      'Measure how much a VPN slows your internet: test without and with the VPN, confirm the test really went through the tunnel, and fix high VPN latency or low speed.',
+    keyTakeaways: [
+      'A fair VPN speed test compares the same connection with the VPN off and on, a few minutes apart, on the same device.',
+      'Check the ISP/ASN shown on TestLine during the test. If it still shows your home ISP, the test did not go through the VPN.',
+      'Server distance, protocol and server load matter most. A nearby server on WireGuard usually gives the lowest added latency.',
+    ],
+    sections: [
+      {
+        heading: 'Quick Answer: How Do I Test My VPN Speed?',
+        paragraphs: [
+          'Run a speed test with the VPN disconnected to get your baseline. Connect the VPN, wait a few seconds, and run the same test again. Compare download, upload, ping and jitter. Repeat both runs two or three times, because a single result can be thrown off by a busy moment on the network.',
+          'Some speed loss is normal because traffic is encrypted and travels to the VPN server first. On a nearby server with a modern protocol, the drop is often modest. Large drops, or ping that rises by much more than the distance to the server explains, point to a problem you can usually fix.',
+        ],
+      },
+      {
+        heading: 'Make Sure the Test Really Used the VPN',
+        paragraphs: [
+          'Before trusting the result, look at the IP details TestLine shows with the VPN on. The public IPv4 address, location and ISP/ASN should belong to the VPN provider, and TestLine should flag a VPN or datacenter connection.',
+          'If your home ISP or your real IPv6 address still appears, part of your traffic is bypassing the tunnel. Fix that first: enable IPv6 leak protection or turn off split tunneling for your browser, then test again.',
+        ],
+      },
+      {
+        heading: 'Why a VPN Slows Your Connection',
+        paragraphs: [
+          'Distance: every request travels to the VPN server and back, so a server in another continent adds far more latency than one in your own country.',
+          'Protocol: WireGuard-based protocols are generally lighter and faster than OpenVPN, especially on phones and older laptops. OpenVPN over TCP is usually the slowest option.',
+          'Server load and capacity: popular free or crowded servers are shared by many users. Device power also matters, since encryption uses CPU and weak routers running a VPN often cap speed well below the plan.',
+        ],
+      },
+      {
+        heading: 'How to Improve VPN Speed and Latency',
+        paragraphs: [
+          'Pick the closest server that meets your needs, switch the protocol to WireGuard (it may be called NordLynx, Lightway or similar in some apps), and try a different server in the same city if one is slow.',
+          'Test over Ethernet or on 5 GHz Wi-Fi to remove local wireless limits from the comparison. If speed is fine with the VPN off but poor with it on across several servers and protocols, contact your VPN provider with your TestLine results.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much speed loss is normal with a VPN?',
+        answer:
+          'It depends on server distance, protocol and device. On a nearby server using WireGuard the loss is often small, while distant or crowded servers and OpenVPN can cut speed by half or more.',
+      },
+      {
+        question: 'Why is my ping so high on a VPN?',
+        answer:
+          'Your traffic first travels to the VPN server, so ping rises with the distance to that server. Choose a closer server and a faster protocol such as WireGuard to reduce the added latency.',
+      },
+      {
+        question: 'Can a VPN make my internet faster?',
+        answer:
+          'Rarely. It can help if your ISP throttles a specific service or uses a poor route to it, but in most cases a VPN adds a little latency and reduces speed slightly.',
+      },
+    ],
+  },
+  {
+    id: 'internet-line-quality-test-ping-jitter-stability',
+    slug: 'internet-line-quality-test-ping-jitter-stability',
+    title: 'Internet Line Quality Test: Check Ping, Jitter and Stability',
+    category: 'Internet Speed',
+    publishedDate: 'December 12, 2026',
+    publishedDateIso: '2026-12-12',
+    readTime: '6 min read',
+    author: 'TestLine Engineering',
+    summary:
+      'A fast connection can still be a bad one. Learn how to test your internet line quality, what good ping, jitter and packet loss values are, and how to check stability.',
+    keyTakeaways: [
+      'Line quality is about consistency: low ping, low jitter and almost no packet loss matter more for calls and gaming than raw download speed.',
+      'Good targets for most uses are ping under about 50 ms, jitter under about 30 ms and packet loss under 1%.',
+      'Test several times a day, over Ethernet and Wi-Fi, to tell an unstable line apart from a one-off slow moment.',
+    ],
+    sections: [
+      {
+        heading: 'Quick Answer: How Do I Test My Internet Line Quality?',
+        paragraphs: [
+          'Run a TestLine test and look beyond the download number. Check ping (how long a round trip takes), jitter (how much ping changes between samples) and upload speed. Then run a packet loss check from your computer and repeat the tests at different times of day.',
+          'A good-quality line gives similar results each time. A line that swings between good and bad results, shows high jitter, or drops packets will feel unreliable even if its download speed looks fast.',
+        ],
+      },
+      {
+        heading: 'What Good Results Look Like',
+        paragraphs: [
+          'Ping: under about 20 ms is excellent, under about 50 ms is good for gaming and calls, and over 100 ms is noticeable in real-time apps.',
+          'Jitter: under about 30 ms keeps voice and video calls smooth. Higher jitter causes choppy audio, frozen video and rubber-banding in games.',
+          'Packet loss: ideally 0%. Anything above about 1% causes audible gaps in calls and lag spikes in games.',
+          'Speed: download and upload should be reasonably close to your plan on a wired test, and should not collapse in the evening.',
+        ],
+      },
+      {
+        heading: 'How to Check Packet Loss',
+        paragraphs: [
+          'TestLine measures ping and jitter in the browser. For packet loss, use the ping command on your computer. On Windows open Command Prompt and run: ping -n 100 1.1.1.1. On macOS or Linux open Terminal and run: ping -c 100 1.1.1.1.',
+          'When it finishes, the summary shows the percentage of packets lost. Run it once to your router (often 192.168.1.1) and once to 1.1.1.1. Loss to the router points to Wi-Fi or cable problems in your home; loss only to 1.1.1.1 points to your ISP line.',
+        ],
+      },
+      {
+        heading: 'How to Test Stability Over Time',
+        paragraphs: [
+          'Run tests in the morning, afternoon and evening for a few days. TestLine keeps your recent results in your browser, so you can compare them side by side. If evening results are much worse, the line is congested at peak hours.',
+          'Test once over Ethernet and once over Wi-Fi from the same spot. If only Wi-Fi is unstable, move closer to the router, switch to 5 GHz, or add a mesh point. If Ethernet is unstable too, restart the modem, check the cables, and send your saved results or a TestLine PDF report to your ISP. Some ISPs also offer their own line test for DSL and fibre that checks the physical line.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a good ping and jitter for an internet line?',
+        answer:
+          'Ping under about 50 ms and jitter under about 30 ms are good for gaming and video calls. Under 20 ms ping is excellent.',
+      },
+      {
+        question: 'How do I test packet loss?',
+        answer:
+          'Run ping -n 100 1.1.1.1 in Windows Command Prompt, or ping -c 100 1.1.1.1 on macOS or Linux, and read the packet loss percentage in the summary. Under 1% is acceptable; 0% is ideal.',
+      },
+      {
+        question: 'Why is my internet fast but unstable?',
+        answer:
+          'High download speed only shows capacity. Wi-Fi interference, a congested line at peak hours, a failing modem or bad cabling can cause high jitter and packet loss even when speed tests look fast.',
+      },
+    ],
+  },
+  {
     id: 'real-world-download-speed-mbps-vs-mbs',
     slug: 'why-real-world-download-speed-differs-from-advertised-plan',
     title: 'Why Is My Download Speed Slower Than My Internet Plan?',

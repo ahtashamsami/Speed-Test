@@ -21,9 +21,12 @@
 | IP Location, ISP & ASN | Registry & multi-provider IP lookup | City, Region, Country, ISP, ASN | Network troubleshooting & routing |
 | VPN, Proxy & Relay Check | Header, ASN hosting & timezone audit | Direct ISP vs. VPN / Proxy / Datacenter | Privacy verification & fraud defense |
 
-## 3. Content Hubs: News & 10 Guides
+## 3. Content Hubs: News & 13 Guides
 - Live News Hub (`https://testline.net/news`): Aggregates live RSS/Atom feeds from Bleeping Computer, The Hacker News, Cloudflare Blog, TechCrunch, Krebs on Security, and Ars Technica.
-- Knowledge Base Blog (`https://testline.net/blog`): 10 long-form guides, each with a quick answer and FAQ:
+- Knowledge Base Blog (`https://testline.net/blog`): 13 long-form guides, each with a quick answer and FAQ:
+  - [What Is CGNAT and How to Check If Your ISP Uses It](https://testline.net/blog/what-is-cgnat-and-how-to-check): Router WAN IP vs public IP, the 100.64.0.0/10 range, what CGNAT breaks, fixes.
+  - [How to Test VPN Speed and Latency](https://testline.net/blog/how-to-test-vpn-speed-and-latency): Baseline vs VPN tests, confirming the tunnel via ISP/ASN, protocol and server choice.
+  - [Internet Line Quality Test](https://testline.net/blog/internet-line-quality-test-ping-jitter-stability): Good ping, jitter and packet loss values, ping command for packet loss, stability over time.
   - [Why Your Real-World Download Speed Differs From Your ISP Plan](https://testline.net/blog/why-real-world-download-speed-differs-from-advertised-plan): Mbps vs MB/s, expected speed vs plan, Wi-Fi vs Ethernet, fair testing steps.
   - [Ping vs. Jitter Explained](https://testline.net/blog/ping-vs-jitter-what-ruins-video-calls-and-gaming): Good ping/jitter values, bufferbloat, SQM/QoS fixes for calls and gaming.
   - [IPv4 vs. IPv6 and Dual-Stack Networks](https://testline.net/blog/ipv4-vs-ipv6-why-dual-stack-networks-matter): Dual-stack explained, CGNAT, how to check if you have IPv6.
