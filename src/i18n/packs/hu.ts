@@ -310,11 +310,11 @@ export const huPack: TranslationPack = {
     hoursAgo: '{n} ó',
   },
   blog: {
-    eyebrow: 'TestLine Útmutatók & Napi Kiemelt Hírek',
+    eyebrow: 'TestLine Útmutatók',
     articlesCountSuffix: 'Cikk',
     title: 'Internetsebesség, IP-diagnosztika & Napi Összefoglalók',
     subtitle:
-      'Részletes útmutatók az internetsebességről, IPv4/IPv6-ról, IP-csalásokról, IP-helymeghatározásról és VPN-észlelésről — plusz naponta 2 kiemelt hír élő RSS-forrásainkból.',
+      'Részletes útmutatók az internetsebességről, IPv4/IPv6-ról, IP-csalásokról, IP-helymeghatározásról és VPN-észlelésről.',
     searchPlaceholder: 'Keresés {n} cikk között...',
     searchAria: 'Blogcikkek keresése',
     allLabel: 'Összes',

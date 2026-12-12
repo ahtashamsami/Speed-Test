@@ -310,11 +310,11 @@ export const roPack: TranslationPack = {
     hoursAgo: 'acum {n}h',
   },
   blog: {
-    eyebrow: 'Ghiduri TestLine & Rezumatul Zilnic al Știrilor',
+    eyebrow: 'Ghiduri TestLine',
     articlesCountSuffix: 'Articole',
     title: 'Viteză Internet, Diagnostic IP & Buletine Zilnice',
     subtitle:
-      'Ghiduri detaliate despre viteza internetului, IPv4/IPv6, fraude IP, locație IP și detecție VPN — plus 2 știri fierbinți zilnice selectate automat din fluxurile noastre RSS.',
+      'Ghiduri detaliate despre viteza internetului, IPv4/IPv6, fraude IP, locație IP și detecție VPN.',
     searchPlaceholder: 'Caută în {n} articole...',
     searchAria: 'Caută articole pe blog',
     allLabel: 'Toate',

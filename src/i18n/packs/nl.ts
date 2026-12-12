@@ -310,11 +310,11 @@ export const nlPack: TranslationPack = {
     hoursAgo: '{n}u geleden',
   },
   blog: {
-    eyebrow: 'TestLine Gidsen & Dagelijks Nieuwsoverzicht',
+    eyebrow: 'TestLine Gidsen',
     articlesCountSuffix: 'Artikelen',
     title: 'Internetsnelheid, IP-Diagnostiek & Dagelijkse Updates',
     subtitle:
-      'Diepgaande gidsen over internetsnelheid, IPv4/IPv6, IP-fraude, IP-locatie en VPN-detectie—plus dagelijks 2 actuele nieuwsartikelen uit onze live RSS-feeds.',
+      'Diepgaande gidsen over internetsnelheid, IPv4/IPv6, IP-fraude, IP-locatie en VPN-detectie.',
     searchPlaceholder: 'Zoek in {n} artikelen...',
     searchAria: 'Zoek blogartikelen',
     allLabel: 'Alle',

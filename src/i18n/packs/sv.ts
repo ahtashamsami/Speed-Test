@@ -310,11 +310,11 @@ export const svPack: TranslationPack = {
     hoursAgo: '{n} tim sedan',
   },
   blog: {
-    eyebrow: 'TestLine-guider & Daglig nyhetssammanfattning',
+    eyebrow: 'TestLine-guider',
     articlesCountSuffix: 'Artiklar',
     title: 'Internethastighet, IP-diagnostik & Dagliga rapporter',
     subtitle:
-      'Fördjupade guider om internethastighet, IPv4/IPv6, IP-bedrägerier, IP-plats och VPN-detektering — plus 2 dagliga toppnyheter utvalda automatiskt från våra live RSS-flöden.',
+      'Fördjupade guider om internethastighet, IPv4/IPv6, IP-bedrägerier, IP-plats och VPN-detektering.',
     searchPlaceholder: 'Sök bland {n} artiklar...',
     searchAria: 'Sök bloggartiklar',
     allLabel: 'Alla',

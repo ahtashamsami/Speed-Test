@@ -310,11 +310,11 @@ export const csPack: TranslationPack = {
     hoursAgo: 'před {n} h',
   },
   blog: {
-    eyebrow: 'Průvodce TestLine & Denní přehled horkých zpráv',
+    eyebrow: 'Průvodce TestLine',
     articlesCountSuffix: 'Článků',
     title: 'Rychlost internetu, IP diagnostika & Denní přehledy',
     subtitle:
-      'Podrobné články o rychlosti internetu, IPv4/IPv6, IP podvodech, geolokaci IP a detekci VPN — plus 2 denní horké zprávy automaticky vybrané z našich RSS kanálů.',
+      'Podrobné články o rychlosti internetu, IPv4/IPv6, IP podvodech, geolokaci IP a detekci VPN.',
     searchPlaceholder: 'Hledat v {n} článcích...',
     searchAria: 'Hledat články na blogu',
     allLabel: 'Vše',

@@ -301,11 +301,11 @@ export const esPack: TranslationPack = {
     hoursAgo: 'hace {n} h',
   },
   blog: {
-    eyebrow: 'Guías TestLine y Resumen Diario de Noticias',
+    eyebrow: 'Guías TestLine',
     articlesCountSuffix: 'Artículos',
     title: 'Velocidad de Internet, Diagnóstico IP y Resúmenes Diarios',
     subtitle:
-      'Guías detalladas sobre velocidad, IPv4/IPv6, estafas IP, ubicación y detección VPN, más 2 noticias destacadas diarias de nuestros feeds RSS.',
+      'Guías detalladas sobre velocidad, IPv4/IPv6, estafas IP, ubicación y detección VPN.',
     searchPlaceholder: 'Buscar entre {n} artículos...',
     searchAria: 'Buscar artículos del blog',
     allLabel: 'Todos',

@@ -307,11 +307,11 @@ export const arPack: TranslationPack = {
     hoursAgo: 'منذ {n} س',
   },
   blog: {
-    eyebrow: 'أدلة TestLine والموجز الإخباري اليومي',
+    eyebrow: 'أدلة TestLine',
     articlesCountSuffix: 'مقالات',
     title: 'سرعة الإنترنت وتشخيص IP والنشرات اليومية',
     subtitle:
-      'أدلة متعمقة حول سرعة الإنترنت وIPv4/IPv6 واحتيال IP وموقع IP وكشف VPN — بالإضافة إلى خبرين مهمين يوميًا من خلاصات RSS المباشرة.',
+      'أدلة متعمقة حول سرعة الإنترنت وIPv4/IPv6 واحتيال IP وموقع IP وكشف VPN.',
     searchPlaceholder: 'ابحث في {n} مقالًا...',
     searchAria: 'البحث في مقالات المدونة',
     allLabel: 'الكل',

@@ -310,11 +310,11 @@ export const fiPack: TranslationPack = {
     hoursAgo: '{n} t sitten',
   },
   blog: {
-    eyebrow: 'TestLine-oppaat & Päivän kuumat uutiset',
+    eyebrow: 'TestLine-oppaat',
     articlesCountSuffix: 'Artikkelia',
     title: 'Internetin nopeus, IP-diagnostiikka & Päivän katsaukset',
     subtitle:
-      'Syvällisiä oppaita internetin nopeudesta, IPv4/IPv6-osoitteista, IP-huijauksista, IP-paikannuksesta ja VPN-tunnistuksesta — sekä 2 päivittäin kuratoitua huippu-uutista live RSS-syötteistämme.',
+      'Syvällisiä oppaita internetin nopeudesta, IPv4/IPv6-osoitteista, IP-huijauksista, IP-paikannuksesta ja VPN-tunnistuksesta.',
     searchPlaceholder: 'Hae {n} artikkelista...',
     searchAria: 'Hae blogiartikkeleita',
     allLabel: 'Kaikki',
