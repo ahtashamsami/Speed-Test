@@ -151,9 +151,9 @@ export const enPack: TranslationPack = {
     gotIt: 'Got It',
   },
   hero: {
-    title: 'Internet Speed Test & Public IP Lookup',
+    title: 'Free Internet Speed Test & Public IP Lookup',
     subtitle:
-      'Check download & upload speed, ping, and jitter, plus your IPv4/IPv6 address, ISP location, DNS latency, and VPN status.',
+      'Free, no sign-up speed test: check download & upload speed, ping, and jitter, plus your IPv4/IPv6 address, ISP location, DNS latency, and VPN status.',
     speedUnitAria: 'Speed unit',
     autoTooltip: 'Automatically uses Mbps below 100 Mbps and MB/s at 100 Mbps or higher',
     auto: 'Auto',
@@ -423,7 +423,7 @@ export const enPack: TranslationPack = {
   },
   faq: {
     tableTitle: 'Measurement Methods & Thresholds',
-    readGuidesLink: 'Read 10 Speed & IP Guides',
+    readGuidesLink: 'Read 13 Speed & IP Guides',
     colMetric: 'Metric',
     colMethod: 'Measurement Method',
     colThreshold: 'Target Threshold',
@@ -471,6 +471,21 @@ export const enPack: TranslationPack = {
     methodologyLink: 'Full Methodology',
     gdprLink: 'GDPR & Data Policy',
     items: [
+      {
+        question: 'Is the TestLine internet speed test free?',
+        answer:
+          'Yes. TestLine is a free internet speed test with no sign-up, no account and no app to install. Open the page, press Start Speed Test, and you get download speed, upload speed, ping and jitter in under a minute. You can run as many tests as you like, on any device with a web browser.',
+      },
+      {
+        question: 'How do I test my internet speed for free?',
+        answer:
+          'Close other downloads and streaming, then press Start Speed Test on this page. For the most accurate result, test on a computer connected to the router by Ethernet, then repeat on Wi-Fi to see how much speed your wireless connection loses. Run two or three tests at different times of day and compare them with the speed in your internet plan.',
+      },
+      {
+        question: 'How much data does a speed test use?',
+        answer:
+          'The download phase runs for about 10 seconds, so the data used depends on your speed: roughly 60 MB at 50 Mbps and around 600 MB at 500 Mbps. The upload phase sends about 20 MB. On a mobile data plan with a small allowance, keep this in mind before running many tests.',
+      },
       {
         question: 'How fast is my internet download and upload speed?',
         answer:
